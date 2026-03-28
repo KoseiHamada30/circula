@@ -142,20 +142,46 @@ The portfolio includes projects in two main categories:
 - Safari 12+
 - Edge 79+
 
-## 🚀 Deployment
+## Preview locally
 
-### Option 1: GitHub Pages
-1. Push files to a GitHub repository
-2. Enable GitHub Pages in repository settings
-3. Your portfolio will be live at `username.github.io/repository-name`
+Static files need to be served over HTTP (not opened as `file://`) so paths and scripts work reliably.
 
-### Option 2: Netlify
-1. Drag and drop the folder to Netlify
-2. Your site will be live instantly with a custom URL
+From the project folder:
 
-### Option 3: Vercel
-1. Connect your GitHub repository to Vercel
-2. Deploy with one click
+```bash
+python3 -m http.server 8888
+```
+
+Then open this in your browser: **http://127.0.0.1:8888/**
+
+If port `8888` is already in use, pick another port (e.g. `9999`) and use `http://127.0.0.1:9999/` instead.
+
+## 🚀 Deployment (GitHub Pages — already wired up)
+
+This repo includes **`.github/workflows/deploy.yml`**, which deploys the site on every push to **`master`**.
+
+### One-time setup on GitHub
+
+1. **Repository visibility** — For the free default, the repo should be **public** (or use a paid plan that allows private GitHub Pages).
+2. **Enable Pages with GitHub Actions**
+   - Open the repo on GitHub → **Settings** → **Pages**.
+   - Under **Build and deployment** → **Source**, choose **GitHub Actions** (not “Deploy from a branch”).
+3. **Push `master`** — After the workflow runs successfully, the site appears at:
+   - **`https://koseihamada30.github.io/circula/`**
+
+### After you change files locally
+
+```bash
+git add -A
+git commit -m "Describe your update"
+git push origin master
+```
+
+Wait for the **Deploy static site to Pages** workflow to finish (Actions tab), then hard-refresh the live URL.
+
+### Other hosts (optional)
+
+- **Netlify / Vercel / Cloudflare Pages** — Connect the same GitHub repo; root directory is the site (static HTML).
 
 ## 📈 Performance Tips
 
